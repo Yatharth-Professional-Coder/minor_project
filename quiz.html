@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="quiz-container">
+    <h2 id="question">Quiz app</h2>
+
+    <ul>
+      <li>
+        <input type="radio" name="answer" id="a" class="answer">
+        <label id="a_label" for="a"></label>
+      </li>
+      <li>
+        <input type="radio" name="answer" id="b" class="answer">
+        <label id="b_label" for="b"></label>
+      </li>
+      <li>
+        <input type="radio" name="answer" id="c" class="answer">
+        <label id="c_label" for="c"></label>
+      </li>
+      <li>
+        <input type="radio" name="answer" id="d" class="answer">
+        <label id="d_label" for="d"></label>
+      </li>
+    </ul>
+
+    <button id="submit" onclick="submitHandler()">Submit</button>
+  </div>
+
+  <script>
+
+    const quizData = [
+  {
+    question: "What is the capital of India?",
+    a: "Delhi",
+    b: "Mumbai",
+    c: "Kolkata",
+    d: "Chennai",
+    correct: "a"
+  },
+  {
+    question: "Which language is used for web development?",
+    a: "Python",
+    b: "JavaScript",
+    c: "C++",
+    d: "Java",
+    correct: "b"
+  },
+  {
+    question: "What does HTML stand for?",
+    a: "Hypertext Markup Language",
+    b: "High Tech Modern Language",
+    c: "Home Tool Markup Language",
+    d: "Hyperlinks and Text Markup Language",
+    correct: "a"
+  },
+  {
+    question: "What year was JavaScript launched?",
+    a: "1996",
+    b: "1995",
+    c: "1994",
+    d: "2000",
+    correct: "b"
+  },
+  {
+    question: "What does CSS stand for?",
+    a: "Central Style Sheets",
+    b: "Cascading Style Sheets",
+    c: "Cascading Simple Sheets",
+    d: "Computer Style Sheets",
+    correct: "b"
+  }
+];
+
+const questionEl = document.getElementById("question");
+const answersEls = document.querySelectorAll(".answer");
+const a_text = document.getElementById("a_label");
+const b_text = document.getElementById("b_label");
+const c_text = document.getElementById("c_label");
+const d_text = document.getElementById("d_label");
+const submitBtn = document.getElementById("submit");
+
+let currentQuestion = 0;
+let score = 0;
+
+loadQuiz();
+
+function loadQuiz() {
+  deselectAnswers();
+
+  const currentData = quizData[currentQuestion];
+  questionEl.innerText = currentData.question;
+  a_text.innerText = currentData.a;
+  b_text.innerText = currentData.b;
+  c_text.innerText = currentData.c;
+  d_text.innerText = currentData.d;
+}
+
+function deselectAnswers() {
+  answersEls.forEach(answer => answer.checked = false);
+}
+
+function getSelectedAnswer() {
+  let selected;
+  answersEls.forEach(answer => {
+    if (answer.checked) selected = answer.id;
+  });
+  return selected;
+}
+
+const submitHandler = () => {
+  const answer = getSelectedAnswer();
+
+  if (!answer) {
+    alert("Please select an answer!");
+    return;
+  }
+
+  if (answer === quizData[currentQuestion].correct) {
+    score++;
+  }
+
+  currentQuestion++;
+
+  if (currentQuestion < quizData.length) {
+    loadQuiz();
+  } else {
+    document.querySelector(".quiz-container").innerHTML = `
+      <h2>You scored ${score} / ${quizData.length}</h2>
+      <button onclick="location.reload()">Restart Quiz</button>
+    `;
+  }
+}
+
+
+  </script>
+</body>
+</html>

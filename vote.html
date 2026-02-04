@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sab Choor Hai</title>
+</head>
+<body>
+
+    <h2>Less Vote</h2>
+
+    <button onclick="addData('BJP')">BJP</button>
+    <button onclick="addData('CONG')">CONG</button>
+    <button onclick="addData('AAP')">AAP</button>
+
+    <br><br>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>BJP</th>
+                <th>CONG</th>
+                <th>AAP</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td id="bjpCount">0</td>
+                <td id="congCount">0</td>
+                <td id="aapCount">0</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        let bjp = 0;
+        let cong = 0;
+        let aap = 0;
+
+        function addData(party) {
+            if (party === "BJP") {
+                bjp++;
+                document.getElementById("bjpCount").innerHTML = bjp;
+            } 
+            else if (party === "CONG") {
+                cong++;
+                document.getElementById("congCount").innerHTML = cong;
+            } 
+            else if (party === "AAP") {
+                aap++;
+                document.getElementById("aapCount").innerHTML = aap;
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bank Account App</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 350px;
+      margin: 40px auto;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 6px;
+      margin: 6px 0;
+    }
+
+    button {
+      background: #eee;
+      border: 1px solid #ccc;
+      cursor: pointer;
+    }
+
+    .output {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Bank Account</h2>
+
+  <label>Initial Balance</label>
+  <input type="number" id="initialBalance" />
+  <button onclick="createAccount()">Create Account</button>
+
+  <hr />
+
+  <label>Amount</label>
+  <input type="number" id="amount" />
+
+  <button onclick="deposit()">Deposit</button>
+  <button onclick="withdraw()">Withdraw</button>
+  <button onclick="getBalance()">Get Balance</button>
+
+  <div class="output" id="output"></div>
+
+  <script>
+    let account = null;
+
+    function createBankAccount(initialBalance) {
+      let balance = initialBalance;
+
+      return {
+        deposit(amount) {
+          balance += amount;
+          return balance;
+        },
+        withdraw(amount) {
+          if (amount > balance) return "Insufficient funds";
+          balance -= amount;
+          return balance;
+        },
+        getBalance() {
+          return balance;
+        }
+      };
+    }
+
+    function createAccount() {
+      const initial = Number(initialBalance.value);
+      if (isNaN(initial) || initial < 0) {
+        showOutput("Enter valid initial balance");
+        return;
+      }
+      account = createBankAccount(initial);
+      showOutput("Account created. Balance: ₹" + initial);
+    }
+
+    function deposit() {
+      if (!checkAccount()) return;
+      const amt = Number(amount.value);
+      if (amt <= 0) {
+        showOutput("Enter valid amount");
+        return;
+      }
+      showOutput("Balance: ₹" + account.deposit(amt));
+    }
+
+    function withdraw() {
+      if (!checkAccount()) return;
+      const amt = Number(amount.value);
+      if (amt <= 0) {
+        showOutput("Enter valid amount");
+        return;
+      }
+      const result = account.withdraw(amt);
+      showOutput(typeof result === "string" ? result : "Balance: ₹" + result);
+    }
+
+    function getBalance() {
+      if (!checkAccount()) return;
+      showOutput("Current Balance: ₹" + account.getBalance());
+    }
+
+    function checkAccount() {
+      if (!account) {
+        showOutput("Create account first");
+        return false;
+      }
+      return true;
+    }
+
+    function showOutput(msg) {
+      output.textContent = msg;
+    }
+  </script>
+
+</body>
+</html>

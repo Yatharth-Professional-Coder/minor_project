@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Power Calculator</title>
+</head>
+<body>
+
+<h2>Power Calculator</h2>
+
+<input type="number" id="num1" placeholder="Power 1">
+<input type="number" id="num2" placeholder="Power 2">
+<input type="number" id="num3" placeholder="Power 3">
+<input type="number" id="num4" placeholder="Power 4">
+
+<script>
+    function calculatePower(value) {
+        value = Number(value);
+        document.getElementById("num1").value = Math.pow(value, 1);
+        document.getElementById("num2").value = Math.pow(value, 2);
+        document.getElementById("num3").value = Math.pow(value, 3);
+        document.getElementById("num4").value = Math.pow(value, 4);
+    }
+
+    document.getElementById("num1").oninput = function () {
+        calculatePower(this.value);
+    };
+
+    document.getElementById("num2").oninput = function () {
+        calculatePower(this.value);
+    };
+
+    document.getElementById("num3").oninput = function () {
+        calculatePower(this.value);
+    };
+
+    document.getElementById("num4").oninput = function () {
+        calculatePower(this.value);
+    };
+</script>
+
+</body>
+</html>

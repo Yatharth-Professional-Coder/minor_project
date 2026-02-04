@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        input {
+            padding: 5px;
+        }
+
+        button {
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        #tasks div {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>My To-Do List</h2>
+
+    <input type="text" id="tasklist" placeholder="Enter task">
+    <button onclick="addData()">Add Task</button>
+
+    <div id="tasks"></div>
+
+    <script>
+        function addData() {
+            const taskText = document.getElementById("tasklist").value.trim();
+
+            if (taskText === "") {
+                alert("Please enter a task");
+                return;
+            }
+
+            const taskDiv = document.createElement("div");
+            taskDiv.innerHTML = `
+                ${taskText}
+                <button onclick="this.parentElement.remove()">Delete</button>
+            `;
+
+            document.getElementById("tasks").appendChild(taskDiv);
+            document.getElementById("tasklist").value = "";
+        }
+    </script>
+
+</body>
+</html>
