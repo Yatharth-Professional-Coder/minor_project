@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minor Projects Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.4);
+            --gradient-start: #38bdf8;
+            --gradient-end: #818cf8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        p.subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+            padding: 1rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.4);
+            border-color: var(--accent);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .card-desc {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--accent);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            text-align: center;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Staggered animation delays */
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6) { animation-delay: 0.6s; }
+        .card:nth-child(7) { animation-delay: 0.7s; }
+        .card:nth-child(8) { animation-delay: 0.8s; }
+        .card:nth-child(9) { animation-delay: 0.9s; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>My Projects Collection</h1>
+        <p class="subtitle">A showcase of interactive web experiments and tools.</p>
+    </header>
+
+    <div class="grid-container">
+        <!-- Account Opening Form -->
+        <article class="card">
+            <div>
+                <h2 class="card-title">Account Opening</h2>
+                <p class="card-desc">A structured form interface for user account registration and data collection.</p>
+            </div>
+            <a href="account_open.html" class="btn">View Project</a>
+        </article>
+
+        <!-- BMI Calculator -->
+        <article class="card">
+            <div>
+                <h2 class="card-title">BMI Calculator</h2>
+                <p class="card-desc">Calculate your Body Mass Index instantly with this simple health utility.</p>
+            </div>
+            <a href="bmi_calc.html" class="btn">View Project</a>
+        </article>
+
+        <!-- Box Color Changer -->
+        <article class="card">
+            <div>
+                <h2 class="card-title">Color Changer</h2>
+                <p class="card-desc">Interactive box that changes colors dynamically on user interaction.</p>
+            </div>
+            <a href="box_colorchange.html" class="btn">View Project</a>
+        </article>
+
+        <!-- Box Swapper -->
+        <article class="card">
+            <div>
+                <h2 class="card-title">Box Swapper</h2>
+                <p class="card-desc">A fun visual manipulation tool to swap elements and layouts.</p>
+            </div>
+            <a href="box_swap.html" class="btn">View Project</a>
+        </article>
+
+        <!-- Power Calculator -->
+        <article class="card">
+            <div>
+                <h2 class="card-title">Power Calculator</h2>
+                <p class="card-desc">Compute mathematical powers and exponents efficiently.</p>
+            </div>
+            <a href="calcpow.html" class="btn">View Project</a>
+        </article>
+
+        <!-- Quiz App -->
+        <article class="card">
+            <div>
+                <h2 class="card-title">Quiz Application</h2>
+                <p class="card-desc">Test your knowledge with this interactive quiz interface.</p>
+            </div>
+            <a href="quiz.html" class="btn">View Project</a>
+        </article>
+
+        <!-- Timer -->
+        <article class="card">
+            <div>
+                <h2 class="card-title">Timer Utility</h2>
+                <p class="card-desc">A precise countdown timer and stopwatch for productivity.</p>
+            </div>
+            <a href="timer.html" class="btn">View Project</a>
+        </article>
+
+        <!-- To-Do List -->
+        <article class="card">
+            <div>
+                <h2 class="card-title">To-Do List</h2>
+                <p class="card-desc">Manage your daily tasks with this clean and functional checklist.</p>
+            </div>
+            <a href="to_dolist.html" class="btn">View Project</a>
+        </article>
+
+        <!-- Voting System -->
+        <article class="card">
+            <div>
+                <h2 class="card-title">Voting System</h2>
+                <p class="card-desc">A simple voting mechanism demo for polling and choices.</p>
+            </div>
+            <a href="vote.html" class="btn">View Project</a>
+        </article>
+    </div>
+
+</body>
+</html>
